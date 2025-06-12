@@ -1,0 +1,29 @@
+[package]
+name = "waavy-rs"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "Rust interface for Waavy - Server-side React rendering from non-JS environments"
+readme = "README.md"
+homepage = "https://github.com/yourusername/waavy-rs"
+repository = "https://github.com/yourusername/waavy-rs"
+license = "MIT OR Apache-2.0"
+keywords = ["react", "ssr", "rendering", "waavy", "server-side"]
+categories = ["web-programming", "command-line-utilities"]
+rust-version = "1.70"
+
+[dependencies]
+tokio = { version = "1.0", features = ["process", "io-util", "rt"] }
+tokio-stream = "0.1"
+futures = "0.3"
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[features]
+# default = ["tokio"]
+blocking = []
+serde = ["dep:serde"]
+
+[dev-dependencies]
+tokio-test = "0.4"
+tempfile = "3.0"
