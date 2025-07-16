@@ -1,18 +1,15 @@
-use anyhow::{anyhow, Context};
+use anyhow::anyhow;
 
-/// Result type alias for Waavy operations using anyhow
 pub type Result<T> = anyhow::Result<T>;
 
-/// Error type alias for Waavy operations
 pub type Error = anyhow::Error;
 
-/// Helper functions for creating common Waavy errors
 pub mod errors {
     use super::*;
     
     /// Create an error for when the Waavy executable is not found
-    pub fn executable_not_found() -> anyhow::Error {
-        anyhow!("Waavy executable not found. Ensure 'waavy' is installed and in your PATH")
+    pub fn executable_not_found(path: &str) -> anyhow::Error {
+        anyhow!("Waavy executable not found. Path checked: {}", path)
     }
     
     /// Create an error for when a component file is not found
@@ -37,7 +34,7 @@ pub mod errors {
     
     /// Add context about stream reading failure
     pub fn stream_read_context() -> &'static str {
-        "Failed to read from Waavy output"
+        "Failed to read stream from Waavy output"
     }
     
     /// Add context about UTF-8 conversion failure

@@ -2,8 +2,8 @@
 name = "waavy-rs"
 version = "0.1.0"
 edition = "2021"
-authors = ["Your Name <your.email@example.com>"]
-description = "Rust interface for Waavy - Server-side React rendering from non-JS environments"
+authors = ["Nick G. <rustycloud42@protonmail.com>"]
+description = "Rust interface for Waavy v0.1.6 - Server-side React rendering from non-JS environments"
 readme = "README.md"
 homepage = "https://github.com/yourusername/waavy-rs"
 repository = "https://github.com/yourusername/waavy-rs"
@@ -13,16 +13,17 @@ categories = ["web-programming", "command-line-utilities"]
 rust-version = "1.70"
 
 [dependencies]
-tokio = { version = "1.0", features = ["process", "io-util", "rt"] }
-tokio-stream = "0.1"
+tokio = { version = "1.46.1", features = ["process", "io-util", "rt"] }
+tokio-stream = { version = "0.1", features = ["io-util"] }
 futures = "0.3"
 anyhow = "1.0"
 serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
 
 [features]
-# default = ["tokio"]
+default = ["json"]
 blocking = []
-serde = ["dep:serde"]
+json = ["serde", "serde_json"]
 
 [dev-dependencies]
 tokio-test = "0.4"
